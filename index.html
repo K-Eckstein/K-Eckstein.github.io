@@ -120,6 +120,9 @@
   #gcvc{display:inline}
   #gcvc:not(:empty)::before{content:" · "}
   #gcvc b{font-weight:600; color:var(--ink)}
+  #dlvc{display:inline}
+  #dlvc:not(:empty)::before{content:" · "}
+  #dlvc b{font-weight:600; color:var(--ink)}
 </style>
 </head>
 <body>
@@ -311,7 +314,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <span>Nebenkostenabrechnung · Freeware für private Vermieter · Stand Version 1.9.2 / 1.3<span id="gcvc"></span></span>
+    <span>Nebenkostenabrechnung · Freeware für private Vermieter · Stand Version 1.9.2 / 1.3<span id="gcvc"></span><span id="dlvc"></span></span>
     <span>
       <a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust">Rust-App</a> ·
       <a href="https://github.com/K-Eckstein/Nebenkostenabrechnung-">Web-/Desktop-Version</a> ·
@@ -368,12 +371,22 @@
     }
 
     function paint(data) {
+      var total = 0;
       slots.forEach(function (el) {
         var c = data[el.getAttribute('data-repo')];
         var n = c ? c[el.getAttribute('data-os')] : 0;
         if (!n) return;
+        total += n;
         el.textContent = '· ' + n.toLocaleString('de-DE') + (n === 1 ? ' Download' : ' Downloads');
       });
+
+      var sum = document.getElementById('dlvc');
+      if (sum && total) {
+        var b = document.createElement('b');
+        b.textContent = total.toLocaleString('de-DE');
+        sum.appendChild(b);
+        sum.appendChild(document.createTextNode(total === 1 ? ' Download' : ' Downloads'));
+      }
     }
 
     function fromCache() {
@@ -400,6 +413,30 @@
       if (!hasAny) return;
       paint(data);
       try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), v: data })); } catch (e) {}
+    });
+  })();
+
+  // Klicks auf die Download-Buttons als GoatCounter-Events zählen
+  // (zeigt, wie oft jemand wirklich auf "Herunterladen" klickt – nicht nur, wer landet).
+  (function () {
+    var links = document.querySelectorAll('.dlact a[href]');
+    if (!links.length) return;
+    var REPO = { rust: 'Rust-App', electron: 'Electron' };
+    var OS = { win: 'Windows', linux: 'Linux' };
+
+    Array.prototype.forEach.call(links, function (a) {
+      var box = a.parentNode.querySelector('.dlc[data-repo]');
+      if (!box) return;
+      var label = (REPO[box.getAttribute('data-repo')] || box.getAttribute('data-repo')) +
+                  ' ' + (OS[box.getAttribute('data-os')] || box.getAttribute('data-os'));
+      a.addEventListener('click', function () {
+        if (!window.goatcounter || !window.goatcounter.count) return;
+        window.goatcounter.count({
+          path: 'download-' + box.getAttribute('data-repo') + '-' + box.getAttribute('data-os'),
+          title: 'Download ' + label,
+          event: true
+        });
+      });
     });
   })();
 </script>
