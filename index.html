@@ -85,11 +85,14 @@
   .card ul{margin:0 0 18px; padding-left:20px; color:var(--muted); font-size:14.6px}
   .card ul li{margin:3px 0}
   .card .dl{margin-top:auto; display:flex; flex-direction:column; gap:9px}
-  .dlrow{display:flex; align-items:center; justify-content:space-between; gap:10px;
+  .dlrow{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
     border:1px solid var(--line); border-radius:10px; padding:9px 12px; font-size:14px}
   .dlrow .os{font-weight:600}
-  .dlrow .sz{color:var(--muted); font-size:12.5px}
+  .dlrow .sz{color:var(--muted); font-size:12.5px; white-space:nowrap}
   .dlrow a{font-weight:600; white-space:nowrap}
+  .dlrow .dlact{display:flex; flex-direction:column; align-items:flex-end; gap:2px; flex:none; margin-left:auto}
+  .dlc{color:var(--muted); font-size:11.5px; line-height:1.2; white-space:nowrap}
+  .dlc:empty{display:none}
 
   .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--card); box-shadow:var(--shadow)}
   table{border-collapse:collapse; width:100%; font-size:14.6px; min-width:560px}
@@ -186,11 +189,11 @@
           <div class="dl">
             <div class="dlrow">
               <span><span class="os">Windows</span> <span class="sz">· portable EXE · 11,4 MB</span></span>
-              <a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust/releases/latest/download/Nebenkostenabrechnung-Portable.exe">Herunterladen</a>
+              <span class="dlact"><a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust/releases/latest/download/Nebenkostenabrechnung-Portable.exe">Herunterladen</a><span class="dlc" data-repo="rust" data-os="win"></span></span>
             </div>
             <div class="dlrow">
               <span><span class="os">Linux</span> <span class="sz">· AppImage · 8,5 MB</span></span>
-              <a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust/releases/download/1.9.2/Nebenkostenabrechnung-1.9.2.AppImage">Herunterladen</a>
+              <span class="dlact"><a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust/releases/download/1.9.2/Nebenkostenabrechnung-1.9.2.AppImage">Herunterladen</a><span class="dlc" data-repo="rust" data-os="linux"></span></span>
             </div>
             <a class="btn ghost" href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust">Zum Repository &amp; Anleitung</a>
           </div>
@@ -215,11 +218,11 @@
           <div class="dl">
             <div class="dlrow">
               <span><span class="os">Windows</span> <span class="sz">· Portable EXE · 117 MB</span></span>
-              <a href="https://github.com/K-Eckstein/Nebenkostenabrechnung-/releases/download/1.3/Nebenkostenabrechnung-Portable.exe">Herunterladen</a>
+              <span class="dlact"><a href="https://github.com/K-Eckstein/Nebenkostenabrechnung-/releases/download/1.3/Nebenkostenabrechnung-Portable.exe">Herunterladen</a><span class="dlc" data-repo="electron" data-os="win"></span></span>
             </div>
             <div class="dlrow">
               <span><span class="os">Linux</span> <span class="sz">· AppImage · 146 MB</span></span>
-              <a href="https://github.com/K-Eckstein/Nebenkostenabrechnung-/releases/download/1.3/Nebenkostenabrechnung-1.0.0.AppImage">Herunterladen</a>
+              <span class="dlact"><a href="https://github.com/K-Eckstein/Nebenkostenabrechnung-/releases/download/1.3/Nebenkostenabrechnung-1.0.0.AppImage">Herunterladen</a><span class="dlc" data-repo="electron" data-os="linux"></span></span>
             </div>
             <a class="btn ghost" href="https://github.com/K-Eckstein/Nebenkostenabrechnung-/releases">Zum Repository &amp; Release</a>
           </div>
@@ -335,6 +338,69 @@
         el.appendChild(document.createTextNode(d.count === '1' ? ' Seitenaufruf' : ' Seitenaufrufe'));
       })
       .catch(function () {});
+  })();
+</script>
+<script>
+  // Download-Zähler: summiert die echten GitHub-Downloadzahlen je Plattform.
+  // Kein Tracking, keine Cookies – die Zahl kommt aus der öffentlichen GitHub-API.
+  (function () {
+    var slots = document.querySelectorAll('.dlc[data-repo]');
+    if (!slots.length || !window.fetch) return;
+
+    var KEY = 'nk_dlcount_v1', TTL = 60 * 60 * 1000;
+    var REPOS = {
+      rust: 'K-Eckstein/nebenkosten-abrechnung-in-rust',
+      electron: 'K-Eckstein/Nebenkostenabrechnung-'
+    };
+
+    function sumByOs(releases) {
+      var out = { win: 0, linux: 0 };
+      if (!Array.isArray(releases)) return out;
+      releases.forEach(function (r) {
+        (r.assets || []).forEach(function (a) {
+          var n = a.download_count;
+          if (typeof n !== 'number' || !n) return;
+          if (/\.exe$/i.test(a.name)) out.win += n;
+          else if (/\.appimage$/i.test(a.name)) out.linux += n;
+        });
+      });
+      return out;
+    }
+
+    function paint(data) {
+      slots.forEach(function (el) {
+        var c = data[el.getAttribute('data-repo')];
+        var n = c ? c[el.getAttribute('data-os')] : 0;
+        if (!n) return;
+        el.textContent = '· ' + n.toLocaleString('de-DE') + (n === 1 ? ' Download' : ' Downloads');
+      });
+    }
+
+    function fromCache() {
+      try {
+        var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (o && o.v && Date.now() - o.t < TTL) return o.v;
+      } catch (e) {}
+      return null;
+    }
+
+    var cached = fromCache();
+    if (cached) { paint(cached); return; }
+
+    var keys = Object.keys(REPOS);
+    Promise.all(keys.map(function (k) {
+      return fetch('https://api.github.com/repos/' + REPOS[k] + '/releases?per_page=30')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return [k, sumByOs(j)]; })
+        .catch(function () { return [k, { win: 0, linux: 0 }]; });
+    })).then(function (res) {
+      var data = {};
+      res.forEach(function (p) { data[p[0]] = p[1]; });
+      var hasAny = keys.some(function (k) { return data[k].win || data[k].linux; });
+      if (!hasAny) return;
+      paint(data);
+      try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), v: data })); } catch (e) {}
+    });
   })();
 </script>
 
