@@ -105,6 +105,16 @@
   .gallery figure{margin:0; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow)}
   .gallery img{width:100%; display:block; aspect-ratio:16/9; object-fit:cover; cursor:zoom-in}
   .gallery figcaption{padding:8px 12px; font-size:12.8px; color:var(--muted)}
+  .gallery figure{transition:transform .18s, border-color .18s}
+  .gallery figure:hover{transform:translateY(-3px); border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
+  .gallery img{transition:transform .25s}
+  .gallery figure:hover img{transform:scale(1.02)}
+  .card{transition:transform .18s, border-color .18s}
+  .card:hover{transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 30%, var(--line))}
+  .btn.primary{box-shadow:0 8px 22px color-mix(in srgb, var(--accent) 32%, transparent)}
+  .highlights{display:grid; grid-template-columns:repeat(auto-fit,minmax(228px,1fr)); gap:14px}
+  .hl{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14.2px; color:var(--muted)}
+  .hl b{display:block; color:var(--ink); font-size:15px; margin-bottom:3px}
 
   .note{
     background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent);
@@ -159,6 +169,7 @@
       <span class="pill">keine Werbung, kein Abo</span>
       <span class="pill">Windows &amp; Linux</span>
       <span class="pill">unbegrenzte Objekte &amp; Einheiten</span>
+      <span class="pill" style="border-color:color-mix(in srgb, var(--ok) 55%, var(--line)); color:var(--ok)">Version 2.0.0 · Quellcode offen</span>
     </div>
     <div class="cta">
       <a class="btn primary" href="#programme">Programm auswählen</a>
@@ -176,6 +187,17 @@
     <span style="font-size:13.6px">Bei Ölheizung gehört als Emissionsfaktor 0,26640 (bzw. 0,2968 brutto) in die
     Maske, nicht der Erdgas-Standardwert 0,20088 – sonst kommt eine zu gute Stufe heraus.</span>
   </div>
+
+  <section id="neu" style="padding-top:10px">
+    <h2>Was 2.0 neu kann</h2>
+    <p class="sub">Kein Funktions-Berg – vier Dinge, die den Alltag wirklich kürzer machen.</p>
+    <div class="highlights">
+      <div class="hl"><b>📊 Übersicht als Startseite</b>Objekte, Kosten mit Mieteranteil, Mieter-Saldo und überfällige Fristen auf einen Blick, dazu ein Status je Objekt.</div>
+      <div class="hl"><b>🔁 Teilabrechnung bei Mieterwechsel</b>Zwei Mieter im selben Jahr? Jeder bekommt seine eigene Abrechnung, tagesgenau geteilt – auch die Vorauszahlung.</div>
+      <div class="hl"><b>♨ Wärmepumpe richtig abrechnen</b>Heizstrom nach Wärmemengen auf Heizung und Warmwasser verteilen, mit Kontrollsumme.</div>
+      <div class="hl"><b>📄 Nachweis &amp; Verlauf</b>Jede erzeugte Abrechnung mit Datum und Prüfsumme, alle Änderungen im Logbuch, Excel-Export.</div>
+    </div>
+  </section>
 
   <section id="programme">
     <h2>Die beiden Programme</h2>
@@ -284,15 +306,18 @@
   <section id="screenshots">
     <h2>Screenshots aus der Rust-App</h2>
     <p class="sub">Objekte, Einheiten, Kostenverteilung, Verbrauch, Abrechnung und Jahresvergleich. Klick auf ein Bild zum Vergrößern.<br>
-      <span style="font-size:13.4px">Alle Aufnahmen aus der Rust-App – inklusive Übersicht, Fristen-Manager, Abschluss-Checkliste und einer vollständig berechneten Beispielabrechnung.</span></p>
+      <span style="font-size:13.4px">Alle Aufnahmen aus Version 2.0.0 – Beispielobjekt mit drei Wohnungen, Ölheizung und Warmwasser-Wärmepumpe.</span></p>
     <div class="gallery">
-      <figure><a href="assets/shot-1.png" target="_blank" rel="noopener"><img src="assets/shot-1.png" alt="Objekte und Vermieter verwalten" loading="lazy"></a><figcaption>1 · Objekte &amp; Vermieter</figcaption></figure>
-      <figure><a href="assets/shot-2.png" target="_blank" rel="noopener"><img src="assets/shot-2.png" alt="Wohneinheiten und Mieter" loading="lazy"></a><figcaption>2 · Einheiten &amp; Mieter</figcaption></figure>
-      <figure><a href="assets/shot-3.png" target="_blank" rel="noopener"><img src="assets/shot-3.png" alt="Kostenarten mit Verteilerschlüssel pro Zeile" loading="lazy"></a><figcaption>3 · Kostenarten &amp; Verteilerschlüssel</figcaption></figure>
-      <figure><a href="assets/shot-4.png" target="_blank" rel="noopener"><img src="assets/shot-4.png" alt="Verbrauchsablesung für Heizung und Warmwasser" loading="lazy"></a><figcaption>4 · Verbrauch &amp; Zählerstände</figcaption></figure>
-      <figure><a href="assets/shot-5.png" target="_blank" rel="noopener"><img src="assets/shot-5.png" alt="Fertige Abrechnung mit Kostenanteil, Vorauszahlung und Saldo" loading="lazy"></a><figcaption>5 · Abrechnung mit Salden</figcaption></figure>
-      <figure><a href="assets/shot-6.png" target="_blank" rel="noopener"><img src="assets/shot-6.png" alt="CO₂-Kostenaufteilung nach CO2KostAufG" loading="lazy"></a><figcaption>6 · CO₂-Kostenaufteilung</figcaption></figure>
-      <figure><a href="assets/shot-7.png" target="_blank" rel="noopener"><img src="assets/shot-7.png" alt="Jahresvergleich mit Diagrammen" loading="lazy"></a><figcaption>7 · Jahresvergleich</figcaption></figure>
+      <figure><a href="assets/shot-1.png" target="_blank" rel="noopener"><img src="assets/shot-1.png" alt="Übersicht als Startseite" loading="lazy"></a><figcaption><strong>Übersicht als Startseite</strong><br><span style="font-size:12.2px">Objekte, Kosten, Mieter-Saldo und Fristen auf einen Blick</span></figcaption></figure>
+      <figure><a href="assets/shot-2.png" target="_blank" rel="noopener"><img src="assets/shot-2.png" alt="Objekte und Vermieter" loading="lazy"></a><figcaption><strong>Objekte &amp; Vermieter</strong><br><span style="font-size:12.2px">Objekte, Adressen, Logo und Bankverbindung pflegen</span></figcaption></figure>
+      <figure><a href="assets/shot-3.png" target="_blank" rel="noopener"><img src="assets/shot-3.png" alt="Einheiten und Mieter" loading="lazy"></a><figcaption><strong>Einheiten &amp; Mieter</strong><br><span style="font-size:12.2px">Wohnungen, Flächen und Mieterperioden mit Namenshistorie</span></figcaption></figure>
+      <figure><a href="assets/shot-4.png" target="_blank" rel="noopener"><img src="assets/shot-4.png" alt="Kostenarten und Verteilerschlüssel" loading="lazy"></a><figcaption><strong>Kostenarten &amp; Verteilerschlüssel</strong><br><span style="font-size:12.2px">Alle BetrKV-Kostenarten mit Schlüssel je Zeile, inkl. Wärmepumpen-Helfer</span></figcaption></figure>
+      <figure><a href="assets/shot-5.png" target="_blank" rel="noopener"><img src="assets/shot-5.png" alt="Verbrauch und Zählerstände" loading="lazy"></a><figcaption><strong>Verbrauch &amp; Zählerstände</strong><br><span style="font-size:12.2px">Nur die Kostenarten, für die Zähler zählen – mit Zählerwechsel</span></figcaption></figure>
+      <figure><a href="assets/shot-6.png" target="_blank" rel="noopener"><img src="assets/shot-6.png" alt="Abrechnung mit Salden" loading="lazy"></a><figcaption><strong>Abrechnung mit Salden</strong><br><span style="font-size:12.2px">Kostenanteil, Vorauszahlung, Guthaben oder Nachzahlung je Mieter</span></figcaption></figure>
+      <figure><a href="assets/shot-7.png" target="_blank" rel="noopener"><img src="assets/shot-7.png" alt="CO₂-Kostenaufteilung" loading="lazy"></a><figcaption><strong>CO₂-Kostenaufteilung</strong><br><span style="font-size:12.2px">Stufenmodell nach CO2KostAufG: Stufe 3, 80 % Mieter, 20 % Vermieter</span></figcaption></figure>
+      <figure><a href="assets/shot-8.png" target="_blank" rel="noopener"><img src="assets/shot-8.png" alt="Wärmepumpe: Strom aufteilen" loading="lazy"></a><figcaption><strong>Wärmepumpe: Strom aufteilen</strong><br><span style="font-size:12.2px">Ein Strombetrag, verteilt auf Heizung und Warmwasser – mit Kontrollsumme</span></figcaption></figure>
+      <figure><a href="assets/shot-9.png" target="_blank" rel="noopener"><img src="assets/shot-9.png" alt="Jahresvergleich" loading="lazy"></a><figcaption><strong>Jahresvergleich</strong><br><span style="font-size:12.2px">Gesamtkosten je Jahr und je Kostenart, mit Jahresübersicht</span></figcaption></figure>
+      <figure><a href="assets/shot-10.png" target="_blank" rel="noopener"><img src="assets/shot-10.png" alt="Jahreswechsel-Assistent" loading="lazy"></a><figcaption><strong>Jahreswechsel-Assistent</strong><br><span style="font-size:12.2px">Kosten, Vorauszahlungen und Zählerstände ins neue Jahr übernehmen</span></figcaption></figure>
     </div>
   </section>
 
