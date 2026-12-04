@@ -79,7 +79,7 @@
   .card .body{padding:20px 22px 22px; display:flex; flex-direction:column; flex:1}
   .card h3{margin:0 0 4px; font-size:19px; letter-spacing:-.01em}
   .card .meta{font-size:13px; color:var(--muted); margin-bottom:12px; display:flex; flex-wrap:wrap; gap:8px}
-  .tag{font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; font-weight:700; padding:3px 8px; border-radius:6px}
+  .tag{font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; font-weight:700; padding:3px 8px; border-radius:6px; white-space:nowrap}
   .tag.new{background:color-mix(in srgb, var(--ok) 16%, transparent); color:var(--ok)}
   .tag.alt{background:color-mix(in srgb, var(--muted) 16%, transparent); color:var(--muted)}
   .card ul{margin:0 0 18px; padding-left:20px; color:var(--muted); font-size:14.6px}
@@ -170,7 +170,7 @@
       <span class="pill">keine Werbung, kein Abo</span>
       <span class="pill">Windows &amp; Linux</span>
       <span class="pill">unbegrenzte Objekte &amp; Einheiten</span>
-      <span class="pill" style="border-color:color-mix(in srgb, var(--ok) 55%, var(--line)); color:var(--ok)">Version 2.0.0 · Quellcode offen</span>
+      <span class="pill" style="border-color:color-mix(in srgb, var(--ok) 55%, var(--line)); color:var(--ok)">Version 2.1.0 · Quellcode offen</span>
     </div>
     <div class="cta">
       <a class="btn primary" href="#programme">Programm auswählen</a>
@@ -179,24 +179,27 @@
   </div>
 
   <div class="note" style="margin:0 0 30px; border-left-color:#dc2626">
-    <strong>Neu: Version 2.0.0 – mit einer wichtigen Korrektur bei den CO₂-Kosten.</strong><br>
-    In 1.9.2 rechnete die Abrechnung die CO₂-Einstufung mit der Fläche der <em>einzelnen Wohnung</em>,
-    der Reiter „CO₂-Aufteilung“ mit dem <em>ganzen Gebäude</em>. Folge: In der Abrechnung stand fast immer
-    Stufe 10 mit 95 % Vermieteranteil, im Reiter etwas ganz anderes. Ab 2.0.0 gilt überall der spezifische
-    Ausstoß des Gebäudes (§ 5 CO2KostAufG) – Reiter, Abrechnung, PDF und Excel zeigen denselben Prozentsatz.
-    <strong>Wer mit 1.9.2 schon abgerechnet hat, sollte die Abrechnung neu erzeugen.</strong><br>
-    <span style="font-size:13.6px">Bei Ölheizung gehört als Emissionsfaktor 0,26640 (bzw. 0,2968 brutto) in die
-    Maske, nicht der Erdgas-Standardwert 0,20088 – sonst kommt eine zu gute Stufe heraus.</span>
+    <strong>Neu: Version 2.1.0 – Brauchwasser-Wärmepumpe, „Müll laut Rechnung“ und ein CO₂-Fehler weniger.</strong><br>
+    Eine Wärmepumpe, die nur das Warmwasser macht (typisch bei Öl- oder Gasheizung, oft mit Solarthermie),
+    wird jetzt als <em>eine</em> Kostenart abgerechnet – wahlweise 100 % nach Warmwasserzähler oder
+    30 % Fläche / 70 % Zähler. Für Rechnungen, die pro Wohnung kommen (Müll &amp; Co.), gibt es
+    „laut Rechnung je Einheit“: Betrag je Wohnung eintragen, verteilt wird nichts mehr.<br>
+    <strong>Wichtig für alle, die CO₂ abrechnen:</strong> Der CO₂-Anteil wurde bisher auf jeder Kostenart mit
+    Zählerschlüssel berechnet – also auf Heizung, Warmwasser <em>und</em> Wasser gleichzeitig. Seit 2.1 zählt
+    das Häkchen „Heizkosten (CO₂)“; bestehende Heizkosten werden beim ersten Start automatisch nachgetragen.<br>
+    <span style="font-size:13.6px">Wer noch mit 1.9.2 abrechnet: Die CO₂-Einstufung gilt seit 2.0 für das
+    Gebäude (§ 5 CO2KostAufG) – bitte die Abrechnung neu erzeugen. Bei Ölheizung gehört als Emissionsfaktor
+    0,26640 (bzw. 0,2968 brutto) in die Maske, nicht der Erdgas-Standardwert 0,20088.</span>
   </div>
 
   <section id="neu" style="padding-top:10px">
-    <h2>Was 2.0 neu kann</h2>
+    <h2>Was 2.1 neu kann</h2>
     <p class="sub">Kein Funktions-Berg – vier Dinge, die den Alltag wirklich kürzer machen.</p>
     <div class="highlights">
-      <div class="hl"><b>📊 Übersicht als Startseite</b>Objekte, Kosten mit Mieteranteil, Mieter-Saldo und überfällige Fristen auf einen Blick, dazu ein Status je Objekt.</div>
-      <div class="hl"><b>🔁 Teilabrechnung bei Mieterwechsel</b>Zwei Mieter im selben Jahr? Jeder bekommt seine eigene Abrechnung, tagesgenau geteilt – auch die Vorauszahlung.</div>
-      <div class="hl"><b>♨ Wärmepumpe richtig abrechnen</b>Heizstrom nach Wärmemengen auf Heizung und Warmwasser verteilen, mit Kontrollsumme.</div>
-      <div class="hl"><b>📄 Nachweis &amp; Verlauf</b>Jede erzeugte Abrechnung mit Datum und Prüfsumme, alle Änderungen im Logbuch, Excel-Export.</div>
+      <div class="hl"><b>♨ Wärmepumpe, die nur Warmwasser macht</b>Brauchwasser-Wärmepumpe oder Solarthermie: eine Kostenart, wahlweise 100 % nach Warmwasserzähler oder 30/70.</div>
+      <div class="hl"><b>🧾 Müll laut Rechnung</b>Eigene Rechnung pro Wohnung? Betrag je Einheit eintragen – keine Verteilung nach Personen oder Fläche mehr.</div>
+      <div class="hl"><b>🐞 CO₂ nur einmal</b>Der CO₂-Anteil wird nur noch auf markierten Brennstoffkosten berechnet, nicht mehr auf Heizung, Warmwasser und Wasser gleichzeitig.</div>
+      <div class="hl"><b>🧮 100 % nach Zähler möglich</b>Im 2-Schlüssel-Mix ist 0 % erlaubt, und beim Aufteilen von Heizstrom darf eine Wärmemenge 0 sein.</div>
     </div>
   </section>
 
@@ -212,11 +215,11 @@
         <div class="body">
           <h3>Nebenkostenabrechnung <span class="tag new">aktuell</span></h3>
           <div class="meta">
-            <span>Version 2.0.0</span><span>·</span><span>native Rust-App</span><span>·</span><span>Quellcode offen (AGPL-3.0)</span>
+            <span>Version 2.1.0</span><span>·</span><span>native Rust-App</span><span>·</span><span>Quellcode offen (AGPL-3.0)</span>
           </div>
           <ul>
-            <li>CO₂-Aufteilung nach CO2KostAufG inkl. 19 % MwSt.</li>
-            <li>Umlageschlüssel: Fläche, Personen, Verbrauch, Tage, 2-Schlüssel-Mix</li>
+            <li>CO₂-Aufteilung nach CO2KostAufG inkl. 19 % MwSt. – nur auf markierten Brennstoffkosten</li>
+            <li>Umlageschlüssel: Fläche, Personen, Verbrauch, Tage, 2-Schlüssel-Mix – oder <strong>laut Rechnung je Einheit</strong></li>
             <li><strong>Zählerwechsel</strong> im laufenden Jahr, Verbrauch wird summiert</li>
             <li>Mieterwechsel, Leerstand, Rundungsausgleich, Vorauszahlungs-Vorschläge</li>
             <li>PDF-Anschreiben, CSV-Export, Jahres-ZIP-Archiv, Vermieter-Journal</li>
@@ -224,22 +227,22 @@
             <li><strong>Abschluss-Checkliste</strong> mit Prüfprotokoll, Vorauszahlungs-Schreiben</li>
             <li><strong>Übersicht als Startseite</strong>: Kennzahlen, Status je Objekt, Liquidität</li>
             <li><strong>Teilabrechnung</strong> bei Mieterwechsel, tagesgenau</li>
-            <li><strong>Wärmepumpe</strong>: Heizstrom auf Heizung und Warmwasser aufteilen</li>
+            <li><strong>Wärmepumpe</strong>: ganzes Haus (Heizung + Warmwasser) oder <strong>nur Warmwasser</strong> (Brauchwasser-WP, Solarthermie)</li>
             <li><strong>Excel-Export</strong>, Nachweis erstellter Abrechnungen, Verlauf (Logbuch)</li>
           </ul>
           <div class="dl">
             <div class="dlrow">
               <span><span class="os">Windows</span> <span class="sz">· portable EXE · 13,5 MB</span></span>
-              <span class="dlact"><a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust/releases/latest/download/Nebenkostenabrechnung-Portable.exe">Herunterladen</a><span class="dlc" data-repo="rust" data-os="win"></span></span>
+              <span class="dlact"><a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust/releases/latest/download/nebenkosten-2.1.0.exe">Herunterladen</a><span class="dlc" data-repo="rust" data-os="win"></span></span>
             </div>
             <div class="dlrow">
-              <span><span class="os">Linux</span> <span class="sz">· AppImage · 9,2 MB</span></span>
-              <span class="dlact"><a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust/releases/download/2.0.0/Nebenkostenabrechnung-2.0.0.AppImage">Herunterladen</a><span class="dlc" data-repo="rust" data-os="linux"></span></span>
+              <span><span class="os">Linux</span> <span class="sz">· AppImage · 9,1 MB</span></span>
+              <span class="dlact"><a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust/releases/download/2.1.0/nebenkosten-2.1.0.AppImage">Herunterladen</a><span class="dlc" data-repo="rust" data-os="linux"></span></span>
             </div>
             <a class="btn ghost" href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust">Zum Repository &amp; Anleitung</a>
             <div style="margin-top:10px; font-size:13.2px; color:var(--muted)">
-              Quellcode und Versionshistorie im Repository · ältere Version
-              <a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust/releases/tag/1.9.2" style="color:var(--muted)">1.9.2</a> bleibt verfügbar
+              Quellcode und Versionshistorie im Repository · alle früheren Fassungen unter
+              <a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust/releases" style="color:var(--muted)">Releases</a>
             </div>
           </div>
         </div>
@@ -287,8 +290,8 @@
         </thead>
         <tbody>
           <tr><td>Technik</td><td>nativ in Rust</td><td>HTML/TypeScript, Electron</td></tr>
-          <tr><td>Aktuelle Version</td><td>2.0.0</td><td>1.3</td></tr>
-          <tr><td>Download</td><td>9,2 MB / 13,5 MB</td><td>146 MB / 117 MB</td></tr>
+          <tr><td>Aktuelle Version</td><td>2.1.0</td><td>1.3</td></tr>
+          <tr><td>Download</td><td>9,1 MB / 13,5 MB</td><td>146 MB / 117 MB</td></tr>
           <tr><td>Windows &amp; Linux</td><td>portable EXE, AppImage</td><td>portable EXE, AppImage</td></tr>
           <tr><td>CO₂ nach CO2KostAufG</td><td>✔ inkl. 19 % MwSt.</td><td>✔ Stufenmodell</td></tr>
           <tr><td>HeizkostenV-Schlüssel</td><td>✔ 2-Schlüssel-Mix</td><td>✔ 50/50–70/30</td></tr>
@@ -300,25 +303,26 @@
       </table>
     </div>
     <p class="sub" style="margin-top:14px; font-size:13.6px;">
-      Stand: Version 2.0.0 (Rust) und 1.3 (Web-/Desktop). Beide Programme sind eigenständig – deine Daten wandern nicht automatisch von einer Version in die andere.
+      Stand: Version 2.1.0 (Rust) und 1.3 (Web-/Desktop). Beide Programme sind eigenständig – deine Daten wandern nicht automatisch von einer Version in die andere.
     </p>
   </section>
 
   <section id="screenshots">
     <h2>Screenshots aus der Rust-App</h2>
     <p class="sub">Objekte, Einheiten, Kostenverteilung, Verbrauch, Abrechnung und Jahresvergleich. Klick auf ein Bild zum Vergrößern.<br>
-      <span style="font-size:13.4px">Alle Aufnahmen aus Version 2.0.0 – Beispielobjekt mit drei Wohnungen, Ölheizung und Warmwasser-Wärmepumpe.</span></p>
+      <span style="font-size:13.4px">Alle Aufnahmen aus Version 2.1.0 – Beispielobjekt mit drei Wohnungen, Ölheizung und Brauchwasser-Wärmepumpe.</span></p>
     <div class="gallery">
       <figure><a href="assets/shot-1.png" target="_blank" rel="noopener"><img src="assets/shot-1.png" alt="Übersicht als Startseite" loading="lazy"></a><figcaption><strong>Übersicht als Startseite</strong><br><span style="font-size:12.2px">Objekte, Kosten, Mieter-Saldo und Fristen auf einen Blick</span></figcaption></figure>
-      <figure><a href="assets/shot-2.png" target="_blank" rel="noopener"><img src="assets/shot-2.png" alt="Objekte und Vermieter" loading="lazy"></a><figcaption><strong>Objekte &amp; Vermieter</strong><br><span style="font-size:12.2px">Objekte, Adressen, Logo und Bankverbindung pflegen</span></figcaption></figure>
+      <figure><a href="assets/shot-2.png" target="_blank" rel="noopener"><img src="assets/shot-2.png" alt="Objekte und Vermieter" loading="lazy"></a><figcaption><strong>Objekte &amp; Vermieter</strong><br><span style="font-size:12.2px">Adressen, Briefkopf, Logo und Bankverbindung pflegen</span></figcaption></figure>
       <figure><a href="assets/shot-3.png" target="_blank" rel="noopener"><img src="assets/shot-3.png" alt="Einheiten und Mieter" loading="lazy"></a><figcaption><strong>Einheiten &amp; Mieter</strong><br><span style="font-size:12.2px">Wohnungen, Flächen und Mieterperioden mit Namenshistorie</span></figcaption></figure>
-      <figure><a href="assets/shot-4.png" target="_blank" rel="noopener"><img src="assets/shot-4.png" alt="Kostenarten und Verteilerschlüssel" loading="lazy"></a><figcaption><strong>Kostenarten &amp; Verteilerschlüssel</strong><br><span style="font-size:12.2px">Alle BetrKV-Kostenarten mit Schlüssel je Zeile, inkl. Wärmepumpen-Helfer</span></figcaption></figure>
+      <figure><a href="assets/shot-4.png" target="_blank" rel="noopener"><img src="assets/shot-4.png" alt="Kostenarten und Verteilerschlüssel" loading="lazy"></a><figcaption><strong>Kostenarten &amp; Verteilerschlüssel</strong><br><span style="font-size:12.2px">Je Zeile: Schlüssel, „Heizkosten (CO₂)“ und „laut Rechnung je Einheit“</span></figcaption></figure>
       <figure><a href="assets/shot-5.png" target="_blank" rel="noopener"><img src="assets/shot-5.png" alt="Verbrauch und Zählerstände" loading="lazy"></a><figcaption><strong>Verbrauch &amp; Zählerstände</strong><br><span style="font-size:12.2px">Nur die Kostenarten, für die Zähler zählen – mit Zählerwechsel</span></figcaption></figure>
       <figure><a href="assets/shot-6.png" target="_blank" rel="noopener"><img src="assets/shot-6.png" alt="Abrechnung mit Salden" loading="lazy"></a><figcaption><strong>Abrechnung mit Salden</strong><br><span style="font-size:12.2px">Kostenanteil, Vorauszahlung, Guthaben oder Nachzahlung je Mieter</span></figcaption></figure>
-      <figure><a href="assets/shot-7.png" target="_blank" rel="noopener"><img src="assets/shot-7.png" alt="CO₂-Kostenaufteilung" loading="lazy"></a><figcaption><strong>CO₂-Kostenaufteilung</strong><br><span style="font-size:12.2px">Stufenmodell nach CO2KostAufG: Stufe 3, 80 % Mieter, 20 % Vermieter</span></figcaption></figure>
-      <figure><a href="assets/shot-8.png" target="_blank" rel="noopener"><img src="assets/shot-8.png" alt="Wärmepumpe: Strom aufteilen" loading="lazy"></a><figcaption><strong>Wärmepumpe: Strom aufteilen</strong><br><span style="font-size:12.2px">Ein Strombetrag, verteilt auf Heizung und Warmwasser – mit Kontrollsumme</span></figcaption></figure>
+      <figure><a href="assets/shot-7.png" target="_blank" rel="noopener"><img src="assets/shot-7.png" alt="CO₂-Kostenaufteilung" loading="lazy"></a><figcaption><strong>CO₂-Kostenaufteilung</strong><br><span style="font-size:12.2px">Stufenmodell nach CO2KostAufG – unten steht, auf welche Kostenarten verteilt wird</span></figcaption></figure>
+      <figure><a href="assets/shot-8.png" target="_blank" rel="noopener"><img src="assets/shot-8.png" alt="Wärmepumpe: ganzes Haus oder nur Warmwasser" loading="lazy"></a><figcaption><strong>Wärmepumpe: Haus oder nur Warmwasser</strong><br><span style="font-size:12.2px">Vorlagen für die Heizstrom-Aufteilung und für Brauchwasser-Wärmepumpen</span></figcaption></figure>
       <figure><a href="assets/shot-9.png" target="_blank" rel="noopener"><img src="assets/shot-9.png" alt="Jahresvergleich" loading="lazy"></a><figcaption><strong>Jahresvergleich</strong><br><span style="font-size:12.2px">Gesamtkosten je Jahr und je Kostenart, mit Jahresübersicht</span></figcaption></figure>
-      <figure><a href="assets/shot-10.png" target="_blank" rel="noopener"><img src="assets/shot-10.png" alt="Jahreswechsel-Assistent" loading="lazy"></a><figcaption><strong>Jahreswechsel-Assistent</strong><br><span style="font-size:12.2px">Kosten, Vorauszahlungen und Zählerstände ins neue Jahr übernehmen</span></figcaption></figure>
+      <figure><a href="assets/shot-10.png" target="_blank" rel="noopener"><img src="assets/shot-10.png" alt="Müll laut Rechnung je Einheit" loading="lazy"></a><figcaption><strong>Müll &amp; Co. laut Rechnung</strong><br><span style="font-size:12.2px">Betrag je Wohnung eintragen – die Abrechnung zeigt „… (laut Rechnung)“</span></figcaption></figure>
+      <figure><a href="assets/shot-11.png" target="_blank" rel="noopener"><img src="assets/shot-11.png" alt="Jahreswechsel-Assistent" loading="lazy"></a><figcaption><strong>Jahreswechsel-Assistent</strong><br><span style="font-size:12.2px">Kosten, Vorauszahlungen und Zählerstände ins neue Jahr übernehmen</span></figcaption></figure>
     </div>
   </section>
 
@@ -359,7 +363,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <span>Nebenkostenabrechnung · Freeware für private Vermieter · Stand Version 2.0.0 / 1.3<span id="gcvc"></span><span id="dlvc"></span></span>
+    <span>Nebenkostenabrechnung · Freeware für private Vermieter · Stand Version 2.1.0 / 1.3<span id="gcvc"></span><span id="dlvc"></span></span>
     <span>
       <a href="https://github.com/K-Eckstein/nebenkosten-abrechnung-in-rust">Rust-App</a> ·
       <a href="https://github.com/K-Eckstein/Nebenkostenabrechnung-">Web-/Desktop-Version</a> ·
