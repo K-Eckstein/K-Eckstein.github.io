@@ -290,6 +290,26 @@
       </article>
 
     </div>
+
+    <details class="note" style="margin-top:18px">
+      <summary style="cursor:pointer; font-weight:600; color:var(--ink)">Prüfsummen (SHA-256) der Downloads – zum Vergleichen nach dem Herunterladen</summary>
+      <div style="margin-top:10px; overflow-x:auto">
+        <code style="display:block; font-size:12.4px; line-height:1.9; white-space:pre">nebenkosten-2.1.0.exe
+7fe5d917d62f1dbe86c4ba700bd73be9bea475e13bff886e6d8eb47f7607859a
+nebenkosten-2.1.0.AppImage
+502afa4327d41fda88bc5d2794fba7053abaaa04643778ae7563feba4d0c7574</code>
+        <p style="margin:10px 0 0; font-size:13px; color:var(--muted)">
+          Prüfen mit <code>certutil -hashfile Datei.exe SHA256</code> (Windows-Eingabeaufforderung),
+          <code>Get-FileHash Datei.exe -Algorithm SHA256</code> (PowerShell) oder
+          <code>sha256sum Datei.AppImage</code> (Linux).
+          Stimmt der Wert, ist es exakt die hier veröffentlichte Datei –
+          eine Abweichung heißt: nicht starten, sondern neu herunterladen.<br>
+          Warum das sinnvoll ist, wenn ein Virenscanner anschlägt: Die Programme sind nicht
+          code-signiert (ein Zertifikat kostet jährlich Geld), jede neue Version ist für die Scanner
+          daher unbekannt. Stimmt die Prüfsumme, ist die Warnung ein Fehlalarm.
+        </p>
+      </div>
+    </details>
   </section>
 
   <section id="vergleich">
